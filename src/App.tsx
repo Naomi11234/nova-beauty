@@ -4,7 +4,7 @@ import AppLayout from "./AppLayout";
 import HomePage from "./HomePage";
 import ProductsPage from "./ProductsPage";
 import ProductDetailsPage from "./ProductDetailsPage";
-
+import ManageProductsPage from "./ManageProductsPage";
 export default function App() {
   const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
   const [cartQuantities, setCartQuantities] = useState<Record<number, number>>({});
@@ -67,6 +67,12 @@ export default function App() {
               addToCart={(id) => addToCart(id)}
               openProduct={(id) => navigate(`/products/${id}`)}
             />
+          }
+        />
+        <Route
+          path="/manage-products"
+          element={
+            <ManageProductsPage />
           }
         />
         <Route

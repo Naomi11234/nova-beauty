@@ -16,6 +16,7 @@ export default function Navbar({ favoriteCount, cartCount }: { favoriteCount: nu
             <NavLink to="/" className="transition hover:text-[#70233f]">בית</NavLink>
             <NavLink to="/products" className="transition hover:text-[#70233f]">מוצרים</NavLink>
             <a href="#about" className="transition hover:text-[#70233f]">אודות</a>
+            <NavLink to="/manage-products" className="transition hover:text-[#70233f]">ניהול מוצרים</NavLink>
             <button type="button" className="flex h-10 items-center gap-2 rounded-full px-2 text-[#70233f] transition hover:bg-[#f3edf0]" aria-label={`מועדפים: ${favoriteCount}`}>
               <span aria-hidden="true" className="text-xl">{favoriteCount > 0 ? "♥" : "♡"}</span>
               <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#70233f] px-1 text-xs font-bold text-white" aria-live="polite">{favoriteCount}</span>
