@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { items } from "./items";
+import type { Item } from "./items";
 import ProductCard from "./ProductCard";
 
 type ProductsPageProps = {
+  products: Item[];
   favoriteIds: number[];
   toggleFavorite: (id: number) => void;
   addToCart: (id: number) => void;
@@ -10,6 +11,7 @@ type ProductsPageProps = {
 };
 
 export default function ProductsPage({
+  products,
   favoriteIds,
   toggleFavorite,
   addToCart,
@@ -17,7 +19,7 @@ export default function ProductsPage({
 }: ProductsPageProps) {
   const [search, setSearch] = useState("");
   const baseUrl = import.meta.env.BASE_URL;
-  const filteredItems = items.filter((item) =>
+  const filteredItems = products.filter((item) =>
     `${item.title} ${item.brand}`.toLowerCase().includes(search.trim().toLowerCase()),
   );
 
@@ -44,7 +46,7 @@ export default function ProductsPage({
               key={item.id}
               {...item}
               id={item.id}
-              image={`${baseUrl}${item.image}`}
+              image={item.image ? `${baseUrl}${item.image}` : undefined}
               isFavorite={favoriteIds.includes(item.id)}
               onToggleFavorite={() => toggleFavorite(item.id)}
               onAddToCart={addToCart}

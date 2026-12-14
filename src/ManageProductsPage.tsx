@@ -1,20 +1,14 @@
-import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { mockProducts } from "./mockProducts";
-import type { ManagementProduct } from "./types/ManagementProduct";
+import type { Item } from "./items";
 import ManagementProductsTable from "./ManagementProductsTable";
 
-export default function ManageProductsPage() {
-  const [products, setProducts] =
-    useState<ManagementProduct[]>(mockProducts);
+type ManageProductsPageProps = {
+  products: Item[];
+  onDelete: (id: number) => void;
+};
 
-  function handleDelete(id: number) {
-    setProducts((previous) =>
-      previous.filter((product) => product.id !== id)
-    );
-  }
-
+export default function ManageProductsPage({ products, onDelete }: ManageProductsPageProps) {
   return (
     <main
       dir="rtl"
@@ -38,6 +32,7 @@ export default function ManageProductsPage() {
 
         <Button
           type="button"
+          disabled
           className="h-12 gap-2 rounded-full bg-[#70233f] px-6 font-bold text-white hover:bg-[#4e1528]"
         >
           <Plus className="h-5 w-5" />
@@ -48,7 +43,7 @@ export default function ManageProductsPage() {
 
       <ManagementProductsTable
         products={products}
-        onDelete={handleDelete}
+        onDelete={onDelete}
       />
 
     </main>

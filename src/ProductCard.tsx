@@ -6,7 +6,7 @@ type ProductCardProps = {
   id: number;
   title: string;
   description: string;
-  image: string;
+  image?: string;
   price: number;
   brand: string;
   shade: string;
@@ -44,11 +44,15 @@ export default function ProductCard({
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#eddee1] bg-white shadow-[0_8px_30px_rgba(112,35,63,0.07)] transition duration-300 hover:-translate-y-1 hover:border-[#dfbdc5] hover:shadow-[0_18px_40px_rgba(112,35,63,0.12)]">
       <div className="relative aspect-[4/3] overflow-hidden border-b border-[#f1e4e6] bg-[linear-gradient(145deg,#fffaf5_0%,#f7ede8_55%,#efdfe2_100%)]">
-        <img
-          src={image}
-          alt={`${title} בגוון ${shade}`}
-          className="h-full w-full object-contain p-3 drop-shadow-[0_12px_12px_rgba(74,37,46,0.12)] transition-transform duration-500 group-hover:scale-105"
-        />
+        {image ? (
+          <img
+            src={image}
+            alt={`${title} בגוון ${shade}`}
+            className="h-full w-full object-contain p-3 drop-shadow-[0_12px_12px_rgba(74,37,46,0.12)] transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="grid h-full place-items-center text-sm text-[#70233f]">אין תמונה זמינה</div>
+        )}
         <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#70233f] shadow-sm">
           {category ?? "מוצר נבחר"}
         </span>

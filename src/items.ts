@@ -2,11 +2,11 @@ export type Item = {
   id: number;
   title: string;
   description: string;
-  image: string;
+  image?: string;
   price: number;
   brand: string;
   shade: string;
-  category?: string;
+  category: string;
 };
 
 export const items: Item[] = [
@@ -47,6 +47,16 @@ export const items: Item[] = [
     "image": "0111083-1.png",
     "price": 89,
     "brand": "Flormar",
-    "shade": "שקוף"
-  }
+    "shade": "שקוף",
+    "category": "איפור פנים"
+  },
+  {
+    id: 5,
+    title: "פלטת צלליות",
+    description: "פלטת צלליות לשילוב גוונים באיפור העיניים.",
+    price: 99,
+    brand: "Flormar",
+    shade: "מגוון גוונים",
+    category: "איפור עיניים",
+  },
 ];

@@ -1,11 +1,15 @@
 import { useState } from "react";
-import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { Route, Routes, useNavigate } from "react-router-dom";
 import AppLayout from "./AppLayout";
 import HomePage from "./HomePage";
 import ProductsPage from "./ProductsPage";
 import ProductDetailsPage from "./ProductDetailsPage";
 import ManageProductsPage from "./ManageProductsPage";
+import NotFoundPage from "./NotFoundPage";
+import { items } from "./items";
+
 export default function App() {
+  const [products, setProducts] = useState(items);
   const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
   const [cartQuantities, setCartQuantities] = useState<Record<number, number>>({});
   const navigate = useNavigate();
@@ -44,52 +48,43 @@ export default function App() {
     });
   }
 
+  function deleteProduct(id: number) {
+    setProducts(previous => previous.filter(product => product.id !== id));
+    setFavoriteIds(previous => previous.filter(productId => productId !== id));
+    clearFromCart(id);
+  }
+
+  function openProduct(id: number) {
+    navigate(`/products/${id}`);
+  }
+
+  const storefrontProps = { products, favoriteIds, toggleFavorite, addToCart, openProduct };
+
   return (
-    <AppLayout favoriteCount={favoriteIds.length} cartCount={cartCount}>
-      <Routes>
+    <Routes>
+      <Route element={<AppLayout favoriteCount={favoriteIds.length} cartCount={cartCount} />}>
+        <Route index element={<HomePage {...storefrontProps} />} />
+        <Route path="products" element={<ProductsPage {...storefrontProps} />} />
         <Route
-          path="/"
-          element={
-            <HomePage
-              favoriteIds={favoriteIds}
-              toggleFavorite={toggleFavorite}
-              addToCart={(id) => addToCart(id)}
-              openProduct={(id) => navigate(`/products/${id}`)}
-            />
-          }
+          path="manage-products"
+          element={<ManageProductsPage products={products} onDelete={deleteProduct} />}
         />
         <Route
-          path="/products"
-          element={
-            <ProductsPage
-              favoriteIds={favoriteIds}
-              toggleFavorite={toggleFavorite}
-              addToCart={(id) => addToCart(id)}
-              openProduct={(id) => navigate(`/products/${id}`)}
-            />
-          }
-        />
-        <Route
-          path="/manage-products"
-          element={
-            <ManageProductsPage />
-          }
-        />
-        <Route
-          path="/products/:id"
+          path="products/:id"
           element={
             <ProductDetailsPage
+              products={products}
               favoriteIds={favoriteIds}
               toggleFavorite={toggleFavorite}
               cartQuantities={cartQuantities}
-              addToCart={(id) => addToCart(id)}
+              addToCart={addToCart}
               removeFromCart={removeFromCart}
               clearFromCart={clearFromCart}
             />
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AppLayout>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }

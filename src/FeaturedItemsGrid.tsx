@@ -1,14 +1,15 @@
-import { items } from "./items";
+import type { Item } from "./items";
 import ProductCard from "./ProductCard";
 
 type FeaturedItemsGridProps = {
+  products: Item[];
   favoriteIds: number[];
   toggleFavorite: (id: number) => void;
   addToCart: (id: number) => void;
   openProduct: (id: number) => void;
 };
 
-export default function FeaturedItemsGrid({ favoriteIds, toggleFavorite, addToCart, openProduct }: FeaturedItemsGridProps) {
+export default function FeaturedItemsGrid({ products, favoriteIds, toggleFavorite, addToCart, openProduct }: FeaturedItemsGridProps) {
   const baseUrl = import.meta.env.BASE_URL;
 
   return (
@@ -22,12 +23,12 @@ export default function FeaturedItemsGrid({ favoriteIds, toggleFavorite, addToCa
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map(item => (
+        {products.map(item => (
           <ProductCard
             key={item.id}
             {...item}
             id={item.id}
-            image={`${baseUrl}${item.image}`}
+            image={item.image ? `${baseUrl}${item.image}` : undefined}
             isFavorite={favoriteIds.includes(item.id)}
             onToggleFavorite={() => toggleFavorite(item.id)}
             onAddToCart={addToCart}

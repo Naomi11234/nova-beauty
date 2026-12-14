@@ -1,4 +1,5 @@
-import { Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -9,10 +10,10 @@ import {
   TableCell,
 } from "@/components/ui/table";
 
-import type { ManagementProduct } from "./types/ManagementProduct";
+import type { Item } from "./items";
 
 type Props = {
-  products: ManagementProduct[];
+  products: Item[];
   onDelete: (id: number) => void;
 };
 
@@ -59,7 +60,17 @@ export default function ManagementProductsTable({
 
                 <TableCell>{product.price} ₪</TableCell>
 
-                <TableCell>
+                <TableCell className="whitespace-nowrap">
+                  <Button
+                    nativeButton={false}
+                    render={<Link to={`/products/${product.id}`} state={{ fromManagement: true }} />}
+                    variant="ghost"
+                    size="icon"
+                    className="text-[#70233f] hover:bg-[#f7edf0]"
+                    aria-label={`צפייה בפרטי ${product.title}`}
+                  >
+                    <Eye aria-hidden="true" />
+                  </Button>
                   <Button
                     type="button"
                     variant="ghost"
